@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下发图纸管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>下发图纸管理系统</h1>
+        </header>
+        
+        <main>
+            <!-- 搜索和上传区域 -->
+            <section class="control-panel">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="输入关键词搜索">
+                    <button id="clear-btn">清除</button>
+                    <button id="search-btn">搜索</button>
+                </div>
+                <div class="upload-box">
+                    <input type="number" id="serial-input" placeholder="输入序号">
+                    <input type="text" id="part-input" placeholder="输入料号">
+                    <input type="text" id="version-input" placeholder="输入版本号">
+                    <select id="category-select">
+                        <option value="all">全部分类</option>
+                        <option value="成品图">成品图</option>
+                        <option value="工序图">工序图</option>
+                        <option value="加工图">加工图</option>
+                    </select>
+                    <select id="export-category">
+                        <option value="all">导出全部分类</option>
+                        <option value="成品图">仅导出成品图</option>
+                        <option value="工序图">仅导出工序图</option>
+                        <option value="加工图">仅导出加工图</option>
+                    </select>
+                    <button id="add-btn">添加</button>
+                    <button id="export-btn">导出Excel</button>
+                </div>
+            </section>
+            
+            <!-- 文档列表区域 -->
+            <section class="document-list">
+                <div class="list-header">
+                    <h2>文档列表</h2>
+                    <div class="filter-box">
+                        <label>筛选：</label>
+                        <select id="filter-category">
+                        <option value="all">全部分类</option>
+                        <option value="成品图">成品图</option>
+                        <option value="工序图">工序图</option>
+                        <option value="加工图">加工图</option>
+                    </select>
+                    </div>
+                </div>
+                <div id="document-container">
+                    <!-- 文档卡片将通过JavaScript动态生成 -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2026 下发图纸管理系统</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
