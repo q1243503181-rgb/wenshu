@@ -17,9 +17,26 @@ const clearBtn = document.getElementById('clear-btn');
 const filterCategory = document.getElementById('filter-category');
 const documentContainer = document.getElementById('document-container');
 
+// 默认示例数据
+const defaultDocuments = [
+    { id: 1, serial: '001', part: 'A1001', version: 'V1.0', category: '成品图', addDate: '2024/1/10 10:30:00' },
+    { id: 2, serial: '002', part: 'A1002', version: 'V2.1', category: '成品图', addDate: '2024/1/11 14:20:00' },
+    { id: 3, serial: '003', part: 'B2001', version: 'V1.5', category: '工序图', addDate: '2024/1/12 09:15:00' },
+    { id: 4, serial: '004', part: 'B2002', version: 'V3.0', category: '工序图', addDate: '2024/1/13 16:45:00' },
+    { id: 5, serial: '005', part: 'C3001', version: 'V1.0', category: '加工图', addDate: '2024/1/14 11:00:00' },
+    { id: 6, serial: '006', part: 'C3002', version: 'V2.0', category: '加工图', addDate: '2024/1/15 13:30:00' },
+    { id: 7, serial: '007', part: 'A1003', version: 'V1.2', category: '成品图', addDate: '2024/1/16 10:00:00' },
+    { id: 8, serial: '008', part: 'B2003', version: 'V1.0', category: '工序图', addDate: '2024/1/17 15:20:00' },
+    { id: 9, serial: '009', part: 'C3003', version: 'V1.1', category: '加工图', addDate: '2024/1/18 09:45:00' },
+    { id: 10, serial: '010', part: 'A1004', version: 'V2.0', category: '成品图', addDate: '2024/1/19 14:00:00' }
+];
+
 // 初始化页面
 function init() {
-    // 更新现有数据中的分类，将"其他"改为"加工图"
+    if (documents.length === 0) {
+        documents = [...defaultDocuments];
+        saveDocuments();
+    }
     updateExistingCategories();
     categorySelect.value = lastSelectedCategory;
     renderDocuments();
